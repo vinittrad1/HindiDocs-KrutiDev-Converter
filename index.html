@@ -1,0 +1,19 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HindiDocs • हिन्दी कन्वर्टर</title>
+<style>
+body{background:#f3f6fa;color:#14314a;font:17px/1.6 system-ui;margin:6vh auto;padding:0 5%;max-width:960px}b{color:#067368}h1{line-height:1.3;font-size:30px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}textarea{display:block;width:100%;box-sizing:border-box;padding:16px;border:1px solid #a6b9ca;border-radius:12px;height:240px;font:21px/1.65 system-ui;margin:7px 0}button,select{font:inherit;padding:9px 15px;border:1px solid #aac2ca;border-radius:8px;background:white;margin:4px 3px 12px 0;color:inherit}button{cursor:pointer}#go{background:#08695f;color:white}small{display:block}
+</style>
+<b>HindiDocs • ऑफलाइन संस्करण</b><h1>यूनिकोड ↔ कृतिदेव 010</h1>
+<select id="mode" aria-label="दिशा"><option>यूनिकोड से कृतिदेव</option><option>कृतिदेव से यूनिकोड</option></select>
+<button id="demo">उदाहरण</button><button id="clearAll">साफ़ करें</button>
+<main><label>मूल पाठ<textarea spellcheck="false" id="input"></textarea></label><label>परिवर्तित पाठ<textarea readonly id="result"></textarea></label></main>
+<button id="go">बदलें</button><button id="copy">कॉपी करें</button><span role="status" id="msg"></span>
+<small>कृतिदेव कोड को हिन्दी में पढ़ने के लिए Word में Kruti Dev 010 फ़ॉन्ट लगाएँ। कृतिदेव से यूनिकोड बनाते समय केवल कृतिदेव वाला अंश डालें। अंग्रेज़ी भी बदल सकती है।</small>
+<script src="converter.js"></script><script>
+const get=id=>document.getElementById(id),src=get('input'),dest=get('result'),mode=get('mode'),msg=get('msg');
+function reset(){dest.value='';msg.textContent=''}
+mode.onchange=src.oninput=reset;
+get('go').onclick=()=>{reset();dest.value=mode.selectedIndex?HindiDocs.decode(src.value):HindiDocs.encode(src.value)};
+get('demo').onclick=()=>{src.value=mode.selectedIndex?'fo|ky;':'राजकीय सिटी इण्टर कालेज गाजीपुर';get('go').click()};
+get('clearAll').onclick=()=>{src.value='';reset();src.focus()};
+get('copy').onclick=async()=>{if(!dest.value)return;dest.select();try{await navigator.clipboard.writeText(dest.value);msg.textContent='कॉपी हो गया'}catch{msg.textContent='चुना हुआ पाठ कॉपी करें'}}
+</script></html>
