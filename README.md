@@ -24,4 +24,4 @@ Decode only legacy Hindi runs. Latin letters share codes with Kruti Dev, so sepa
 
 ## License
 
-License selection is pending. No open-source license has been granted yet.
+[MIT License](LICENSE) · Copyright (c) 2026 Vinit Kumar Singh
