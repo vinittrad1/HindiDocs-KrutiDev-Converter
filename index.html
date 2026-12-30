@@ -5,15 +5,55 @@ body{background:#f3f6fa;color:#14314a;font:17px/1.6 system-ui;margin:6vh auto;pa
 <b>HindiDocs • ऑफलाइन संस्करण</b><h1>यूनिकोड ↔ कृतिदेव 010</h1>
 <select id="mode" aria-label="दिशा"><option>यूनिकोड से कृतिदेव</option><option>कृतिदेव से यूनिकोड</option></select>
 <button id="demo">उदाहरण</button><button id="clearAll">साफ़ करें</button>
-<main><label>मूल पाठ<textarea spellcheck="false" id="input"></textarea></label><label>परिवर्तित पाठ<textarea readonly id="result"></textarea></label></main>
+<button id="protect">चुनी अंग्रेज़ी सुरक्षित रखें</button><main><label>मूल पाठ<textarea spellcheck="false" id="input"></textarea></label><label>परिवर्तित पाठ<textarea readonly id="result"></textarea></label></main>
 <button id="go">बदलें</button><button id="copy">कॉपी करें</button><span role="status" id="msg"></span>
-<small>कृतिदेव कोड को हिन्दी में पढ़ने के लिए Word में Kruti Dev 010 फ़ॉन्ट लगाएँ। कृतिदेव से यूनिकोड बनाते समय केवल कृतिदेव वाला अंश डालें। अंग्रेज़ी भी बदल सकती है।</small>
+<small>कृतिदेव कोड को हिन्दी में पढ़ने के लिए Word में Kruti Dev 010 फ़ॉन्ट लगाएँ। कृतिदेव से यूनिकोड बनाते समय अंग्रेज़ी चुनकर सुरक्षित रखें, जैसे ⟦NMMS⟧।</small>
 <script src="converter.js"></script><script>
 const get=id=>document.getElementById(id),src=get('input'),dest=get('result'),mode=get('mode'),msg=get('msg');
 function reset(){dest.value='';msg.textContent=''}
 mode.onchange=src.oninput=reset;
-get('go').onclick=()=>{reset();dest.value=mode.selectedIndex?HindiDocs.decode(src.value):HindiDocs.encode(src.value)};
+get('go').onclick=()=>{reset();dest.value=src.value.split(/(⟦[^⟧]*⟧)/g).map((part,i)=>i%2?part.slice(1,-1):mode.selectedIndex?HindiDocs.decode(part):HindiDocs.encode(part)).join('')};
 get('demo').onclick=()=>{src.value=mode.selectedIndex?'fo|ky;':'राजकीय सिटी इण्टर कालेज गाजीपुर';get('go').click()};
 get('clearAll').onclick=()=>{src.value='';reset();src.focus()};
 get('copy').onclick=async()=>{if(!dest.value)return;dest.select();try{await navigator.clipboard.writeText(dest.value);msg.textContent='कॉपी हो गया'}catch{msg.textContent='चुना हुआ पाठ कॉपी करें'}}
-</script></html>
+</script><button id="save">ड्राफ्ट सेव करें</button><button id="restore">ड्राफ्ट खोलें</button><button id="forget">ड्राफ्ट हटाएँ</button>
+<button id="share">शेयर करें</button><button id="download">TXT डाउनलोड</button>
+<small>इस ब्राउज़र में एक ड्राफ्ट रहेगा। अगली बार सेव करने पर यह बदल जाएगा। साझा उपकरण पर निजी जानकारी सेव न करें।</small>
+<script>
+const key='hindidocs.draft.v1'
+function bind(id,action){
+ get(id).onclick=async()=>{
+ try{await action()}catch(e){if(e.name!=='AbortError') msg.textContent='सुविधा उपलब्ध नहीं है। पाठ कॉपी करें।'}
+ }
+}
+bind('save',()=>{
+ if(!src.value.trim())return msg.textContent='पहले पाठ लिखें'
+ localStorage.setItem(key,JSON.stringify([src.value,mode.selectedIndex]))
+ msg.textContent='ड्राफ्ट सेव हुआ'
+})
+bind('restore',()=>{
+ const draft=JSON.parse(localStorage.getItem(key))
+ if(!draft)return msg.textContent='ड्राफ्ट नहीं मिला'
+ if(src.value&&src.value!==draft[0]&&!confirm('मौजूदा पाठ बदलें?'))return
+ src.value=draft[0];mode.selectedIndex=draft[1];get('go').click()
+})
+bind('forget',()=>{if(confirm('सेव किया ड्राफ्ट हटाएँ?')){localStorage.removeItem(key);msg.textContent='ड्राफ्ट हटा दिया'}})
+bind('share',async()=>{
+ if(!dest.value)return msg.textContent='पहले पाठ बदलें'
+ if(navigator.share)return navigator.share({text:dest.value})
+ get('copy').click()
+})
+bind('download',()=>{
+ if(!dest.value)return msg.textContent='पहले पाठ बदलें'
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([dest.value],{type:'text/plain;charset=utf-8'}))
+ a.download=mode.selectedIndex?'Unicode.txt':'KrutiDev010.txt';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+})
+get('protect').onclick=()=>{
+ if(src.selectionStart===src.selectionEnd)return msg.textContent='पहले अंग्रेज़ी अंश चुनें'
+ src.setRangeText('⟦'+src.value.slice(src.selectionStart,src.selectionEnd)+'⟧',src.selectionStart,src.selectionEnd,'end');reset()
+}
+</script>
+</html>
+
