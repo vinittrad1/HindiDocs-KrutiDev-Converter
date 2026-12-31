@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 166">
+  <defs>
+    <clipPath id="hd-dark-clip">
+      <path d="M27 15 H70 L95 40 V95 A9 9 0 0 1 86 104 H27 A9 9 0 0 1 18 95 V24 A9 9 0 0 1 27 15 Z" />
+    </clipPath>
+  </defs>
+  <g transform="translate(53, 2)">
+    <path d="M27 15 H70 L95 40 V95 A9 9 0 0 1 86 104 H27 A9 9 0 0 1 18 95 V24 A9 9 0 0 1 27 15 Z" fill="#0F172A" />
+    <g clip-path="url(#hd-dark-clip)" stroke="#1E293B" stroke-width="1.6">
+      <line x1="37" y1="15" x2="37" y2="104" />
+      <line x1="56.5" y1="15" x2="56.5" y2="104" />
+      <line x1="76" y1="15" x2="76" y2="104" />
+      <line x1="18" y1="37" x2="95" y2="37" />
+      <line x1="18" y1="56" x2="95" y2="56" />
+      <line x1="18" y1="75" x2="95" y2="75" />
+      <line x1="18" y1="93" x2="95" y2="93" />
+    </g>
+    <path d="M71 18 L92 39 H76 A5 5 0 0 1 71 34 Z" fill="#F59E0B" />
+    <path d="M70 15 V33 A7 7 0 0 0 77 40 H95" fill="none" stroke="#F8FAFC" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M76 104 H86 A9 9 0 0 0 95 95 V40 L70 15 H27 A9 9 0 0 0 18 24 V95 A9 9 0 0 0 27 104 H46" fill="none" stroke="#F8FAFC" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M100 4 C100 13.5 102.5 17 113 17 C102.5 17 100 20.5 100 30 C100 20.5 97.5 17 87 17 C97.5 17 100 13.5 100 4 Z" fill="#F59E0B" />
+    <g transform="translate(3, 3)">
+      <polygon points="29,45.5 82,45.5 85.5,52.5 32.5,52.5" fill="#F59E0B" />
+      <path d="M69 49 V62 H48 C35.5 62 34.5 75.5 48.5 77 C62 73.5 74.5 78.5 73 88 C72 94.5 64.5 97 58.5 93" fill="none" stroke="#F59E0B" stroke-width="7.8" stroke-linejoin="round" />
+      <path d="M49.5 76.5 C37.5 80.5 36.5 95 48 103 C54.5 107.2 63.5 109.5 72.5 110.5" fill="none" stroke="#F59E0B" stroke-width="7.8" />
+    </g>
+    <g>
+      <polygon points="29,45.5 82,45.5 85.5,52.5 32.5,52.5" fill="#F8FAFC" />
+      <path d="M69 49 V62 H48 C35.5 62 34.5 75.5 48.5 77 C62 73.5 74.5 78.5 73 88 C72 94.5 64.5 97 58.5 93" fill="none" stroke="#F8FAFC" stroke-width="7.8" stroke-linejoin="round" />
+      <path d="M49.5 76.5 C37.5 80.5 36.5 95 48 103 C54.5 107.2 63.5 109.5 72.5 110.5" fill="none" stroke="#F8FAFC" stroke-width="7.8" />
+    </g>
+  </g>
+  <text x="110" y="150" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.5">
+    <tspan fill="#FFFFFF">HindiDocs </tspan><tspan fill="#F59E0B">AI</tspan>
+  </text>
+</svg>

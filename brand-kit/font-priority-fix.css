@@ -1,0 +1,27 @@
+/* HindiDocs.in TTF Priority Fix for OfficeAI.css, AppContext.tsx, and officePdf.ts */
+@font-face {
+  font-family: "HindiDocs.in";
+  src: url("/fonts/HindiDocs.in.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
+/* 1. OfficeAI.css: Replace `Mangal, HindiDocs\.in, Arial, sans-serif` with quoted "HindiDocs.in" FIRST */
+.oaRoot,
+.oaChat,
+.hdDocPreview,
+.hdWait {
+  font-family: "HindiDocs.in", "Mangal", "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+}
+
+/*
+ * 2. officePdf.ts (inside <svg><foreignObject> style):
+ *    Register @font-face font-family: "HindiDocs.in" (with Base64 data:font/ttf;base64,...)
+ *    and set root container style:
+ *    font-family: "HindiDocs.in", "HD", "Mangal", Arial, sans-serif;
+ *
+ * 3. AppContext.tsx:
+ *    DEFAULT_UNICODE_STACK = '"HindiDocs.in", "Mangal", "Nirmala UI", "Noto Sans Devanagari", sans-serif';
+ */
